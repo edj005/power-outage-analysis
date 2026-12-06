@@ -89,15 +89,16 @@ I used logarithmic scales on both axes because outage duration and the number of
 ### Interesting Aggregates
 I grouped outages by cause category and calculated the number of observations, median duration, and mean duration for each category. There are substantial differences in outage duration across causes, such as Severe weather versus International attack. These differences suggest that the cause of an outage is associated with its duration.
 
-| CAUSE.CATEGORY                |   count |   median |      mean |
-|:------------------------------|--------:|---------:|----------:|
-| equipment failure             |      55 |    221   |  1816.91  |
-| fuel supply emergency         |      38 |   3960   | 13484     |
-| intentional attack            |     403 |     56   |   429.98  |
-| islanding                     |      44 |     77.5 |   200.545 |
-| public appeal                 |      69 |    455   |  1468.45  |
-| severe weather                |     744 |   2460   |  3883.99  |
-| system operability disruption |     123 |    215   |   728.87  |
+| CAUSE.CATEGORY | count | median | mean |
+|---|---:|---:|---:|
+| equipment failure | 55 | 221 | 1816.91 |
+| fuel supply emergency | 38 | 3960 | 13484 |
+| intentional attack | 403 | 56 | 429.98 |
+| islanding | 44 | 77.5 | 200.545 |
+| public appeal | 69 | 455 | 1468.45 |
+| severe weather | 744 | 2460 | 3883.99 |
+| system operability disruption | 123 | 215 | 728.87 |
+
 
 ## Missingness Dependency
 I investigated whether missingness in CUSTOMERS.AFFECTED was associated with other variables in the dataset. First, I compared outage durations between observations where CUSTOMERS.AFFECTED was missing and observations where it was available.
