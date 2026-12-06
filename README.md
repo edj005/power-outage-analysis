@@ -39,12 +39,18 @@ The following columns are particularly relevant to my investigation:
 ## Cleaning
 I first cleaned the dataset by removing irrelevant columns and retaining variables relevant to investigating power outage severity, geographic characteristics, climate conditions, and outage timing.
 
-I made several additional changes to prepare the data for analysis:
+I made some additional changes to prepare the data for analysis:
+
 1. Removed observations with missing outage start dates. I removed 9 observations that were missing their outage start dates. These observations were also missing their month, climate category, and anomaly level. Since these variables are important for examining temporal and climate-related patterns, and their values could not be reliably recovered, I excluded these observations. This reduced the dataset from 1,534 to 1,525 observations.
-2. Combined date and time columns. I combined OUTAGE.START.DATE and OUTAGE.START.TIME into a single datetime column called OUTAGE.START. I did the same with OUTAGE.RESTORATION.DATE and OUTAGE.RESTORATION.TIME, creating OUTAGE.RESTORATION. I then dropped the original date and time columns because their information was preserved in the new datetime columns. This made it easier to analyze outage timing and calculate duration-related features.
+
+2. Combined date and time columns. I combined `OUTAGE.START.DATE` and `OUTAGE.START.TIME` into a single datetime column called `OUTAGE.START`. I did the same with `OUTAGE.RESTORATION.DATE` and `OUTAGE.RESTORATION.TIME`, creating `OUTAGE.RESTORATION`. I then dropped the original date and time columns because their information was preserved in the new datetime columns. This made it easier to analyze outage timing and calculate duration-related features.
+ 
 3. Handled missing outage durations. There were 49 missing values in OUTAGE.DURATION, corresponding to observations with missing restoration dates and times. Since outage duration could not be determined without restoration timestamps, I retained these missing values rather than imputing estimates. These observations could still be used in analyses involving other available variables, but were excluded from analyses and models requiring outage duration.
-4. Retained missing values in secondary electricity-related variables. Eleven electricity-related columns contained 13 missing observations, all corresponding to July 2016 across different states. Since these variables were secondary to my research question, I kept the missing values rather than introducing potentially inaccurate estimates through imputation.
+
+4. Retained missing values in secondary electricity-related variables. 11 electricity related columns contained 13 missing observations, all corresponding to July 2016 across different states. Since these variables were secondary to my research question, I kept the missing values rather than introducing potentially inaccurate estimates through imputation.
+   
 5. Handled missing population-density values. I examined the missing population-density values for the District of Columbia. Since the population-density information was based on geographic characteristics rather than changing annually, I used external sources to determine appropriate values. I filled POPDEN_RURAL with 0 because the District of Columbia has no rural population, but retained the missing value in POPDEN_UC because it has no urban clusters. This distinction was important because zero represents an actual absence of rural population, whereas the urban-cluster density was not applicable.
+    
 I also retained missing values in CUSTOMERS.AFFECTED, DEMAND.LOSS.MW, and CAUSE.CATEGORY.DETAIL. These values were not automatically replaced because their absence could reflect how information was collected or recorded. For example, the availability of specific cause details varied substantially across outage categories, with some categories having no recorded details at all. Imputing these values could introduce inaccurate information and distort the results.
 
 |   OBS |   YEAR |   MONTH | U.S._STATE   | CAUSE.CATEGORY     | OUTAGE.START        | OUTAGE.RESTORATION   |   OUTAGE.DURATION |   CUSTOMERS.AFFECTED |   DEMAND.LOSS.MW |
