@@ -187,7 +187,7 @@ Compared to my baseline linear regression model, which had a log scaled MAE of 1
 
 ## Fairness Analysis
 
-For my fairness analysis, I compared the model's performance on severe-weather outages versus outages caused by other factors. I chose these groups because different outage causes may involve different restoration challenges, and severe weather can involve widespread damage and more complicated restoration efforts. I investigated whether my model predicted outage duration less accurately for one group. 
+For my fairness analysis, I compared the model's performance on severe weather outages versus outages caused by other factors. I chose these groups because different outage causes may involve different restoration challenges, and severe weather can involve widespread damage and more complicated restoration efforts. I investigated whether my model predicted outage duration less accurately for one group. 
 
 I used root mean squared logarithmic error (RMSLE) to measure prediction error. 
 
@@ -197,4 +197,4 @@ I used root mean squared logarithmic error (RMSLE) to measure prediction error.
 
 I used the difference in RMSLE (severe weather group - other causes group) as my test statistic and performed a permutation test with 10,000 trials and a significance level of 0.05. 
 
-The observed difference in RMSLE was approximately −0.626, and the resulting p-value was approximately 0.9994. Since the p-value is greater than 0.05, I failed to reject the null hypothesis. Therefore, I did not find statistically significant evidence that my model performs worse on severe-weather outages than on other outages. 
+The observed difference in RMSLE was approximately −0.626, and the resulting p-value was approximately 0.9994. Since the p-value is greater than 0.05, I failed to reject the null hypothesis. Therefore, I did not find statistically significant evidence that my model performs worse on severe weather outages than on other outages. 
