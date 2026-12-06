@@ -10,6 +10,7 @@ My project is centered around the following question: What are the characteristi
 
  I will focus specifically on the duration of a power outage as a measure of severity when building my predictive model. I also investigate whether characteristics such as outage cause, location, time of year, and climate conditions are associated with more severe outages.
 The following columns are particularly relevant to my investigation:
+
 | Column | Description |
 |---|---|
 | `OUTAGE.DURATION` | Duration of the outage, measured in minutes. |
@@ -87,6 +88,7 @@ I used logarithmic scales on both axes because outage duration and the number of
 
 ### Interesting Aggregates
 I grouped outages by cause category and calculated the number of observations, median duration, and mean duration for each category. There are substantial differences in outage duration across causes, such as Severe weather versus International attack. These differences suggest that the cause of an outage is associated with its duration.
+
 | CAUSE.CATEGORY                |   count |   median |      mean |
 |:------------------------------|--------:|---------:|----------:|
 | equipment failure             |      55 |    221   |  1816.91  |
